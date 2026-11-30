@@ -1,9 +1,9 @@
 spring:
   datasource:
     # H2 em arquivo (persiste os dados ao reiniciar):
-    url: jdbc:h2:file:./data/stockmanager;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:./data/estocai;AUTO_SERVER=TRUE
     # Se preferir H2 100% em memoria (zera ao reiniciar), basta descomentar a linha abaixo:
-    # url: jdbc:h2:mem:stockmanager;DB_CLOSE_DELAY=-1
+    # url: jdbc:h2:mem:estocai;DB_CLOSE_DELAY=-1
     username: sa
     password:
     driver-class-name: org.h2.Driver

@@ -1,6 +1,6 @@
-# StockManager
+# EstocAí — Backend
 
-Backend REST para controle de estoque de distribuidoras de materiais de construção.
+API REST de gestão de estoque para distribuidoras e comércios.
 
 ## Tecnologias
 
@@ -14,7 +14,7 @@ Pré-requisitos: JDK 21 e Maven 3.9 ou superior.
 2. Execute `mvn clean test`.
 3. Execute `mvn spring-boot:run`.
 
-O perfil `dev` usa H2 persistido em `./data/stockmanager`. O console fica em `/h2-console` apenas no perfil de desenvolvimento. Swagger fica em `/swagger-ui/index.html`.
+O perfil `dev` usa H2 persistido em `./data/estocai`. O console fica em `/h2-console` apenas no perfil de desenvolvimento. Swagger fica em `/swagger-ui/index.html`.
 
 ## Endpoints principais
 
@@ -31,4 +31,4 @@ Todas as rotas, exceto login, Swagger e console de desenvolvimento, exigem JWT B
 
 ## Estrutura
 
-O código está organizado em `config`, `security`, `controller`, `service`, `repository`, `entity`, `dto`, `enums` e `exception`. A migração inicial está em `src/main/resources/db/migration`.
+O código está organizado em `config`, `security`, `controller`, `service`, `repository`, `entity`, `dto`, `enums` e `exception`, sob o pacote `br.com.estocai`. A migração inicial está em `src/main/resources/db/migration`.

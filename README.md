@@ -1,34 +1,71 @@
-# StockManager
+# EstocAí
 
-Backend REST para controle de estoque de distribuidoras de materiais de construção.
+Sistema web de gestão de estoque para distribuidoras e comércios. Reúne catálogo de produtos, categorias, fornecedores, movimentações, relatórios e controle de usuários em uma interface moderna e responsiva.
 
-## Tecnologias
+## Visão geral
 
-Java 21, Spring Boot 3.4, Spring Web, Spring Data JPA/Hibernate, Spring Security, JWT, H2, Flyway, JUnit 5 e Springdoc OpenAPI.
+- **Frontend:** Angular 20 com design system próprio, componentes standalone, signals e Reactive Forms.
+- **Backend:** Java 21, Spring Boot 3.4, Spring Security com JWT, Spring Data JPA, Flyway e H2.
+- **Relatórios:** exportação CSV gerada pelo backend.
+- **Perfis:** administrador (acesso completo) e operador (rotina de estoque).
 
-## Execução
+## Estrutura
 
-Pré-requisitos: JDK 21 e Maven 3.9 ou superior.
+```text
+.
+├── back/    API REST, regras de negócio e persistência
+├── front/   aplicação Angular (EstocAí)
+└── README.md
+```
 
-1. Copie `.env.example` para `.env` e configure principalmente `JWT_SECRET` e as variáveis `INITIAL_ADMIN_*`.
-2. Execute `mvn clean test`.
-3. Execute `mvn spring-boot:run`.
+## Como executar
 
-O perfil `dev` usa H2 persistido em `./data/stockmanager`. O console fica em `/h2-console` apenas no perfil de desenvolvimento. Swagger fica em `/swagger-ui/index.html`.
+### Backend
+
+Pré-requisitos: JDK 21 e Maven 3.9+.
+
+```bash
+cd back
+mvn spring-boot:run
+```
+
+A API estará em `http://localhost:8080`. Swagger em `http://localhost:8080/swagger-ui/index.html` e console H2 em `http://localhost:8080/h2-console` (perfil `dev`).
+
+### Frontend
+
+Pré-requisitos: Node.js 22+ e npm.
+
+```bash
+cd front
+npm install
+npm start
+```
+
+Acesse `http://localhost:4200`.
+
+## Credenciais iniciais
+
+- **E-mail:** `admin@exemplo.com`
+- **Senha:** `admin123456`
+
+As credenciais e a chave JWT podem ser configuradas pelas variáveis de ambiente do backend (`INITIAL_ADMIN_*` e `JWT_SECRET`).
+
+## Principais recursos
+
+- Painel com indicadores, saúde do estoque e últimas movimentações.
+- Cadastro e gestão de produtos, categorias e fornecedores.
+- Entradas, saídas e ajustes de estoque com rastreabilidade.
+- Alertas de estoque baixo e itens esgotados.
+- Relatórios CSV de estoque completo e estoque baixo.
+- Administração de usuários e permissões.
 
 ## Endpoints principais
 
 - `POST /api/auth/login` e `GET /api/auth/me`
-- CRUD de categorias em `/api/categories`
-- CRUD de produtos em `/api/products`
-- CRUD de fornecedores em `/api/suppliers`
-- Usuários administrativos em `/api/users`
-- Entradas, saídas e ajustes em `/api/stock-movements`
-- Indicadores em `/api/dashboard/summary`
-- CSV de estoque em `/api/reports/stock` e `/api/reports/low-stock`
+- `/api/categories`, `/api/products`, `/api/suppliers`
+- `/api/stock-movements` (entradas, saídas e ajustes)
+- `/api/dashboard/summary`
+- `/api/users`
+- `/api/reports/stock` e `/api/reports/low-stock`
 
-Todas as rotas, exceto login, Swagger e console de desenvolvimento, exigem JWT Bearer. Operações administrativas são restritas ao perfil ADMIN; entradas e saídas podem ser realizadas por usuários autenticados. O estoque só é alterado por movimentações transacionais.
-
-## Estrutura
-
-O código está organizado em `config`, `security`, `controller`, `service`, `repository`, `entity`, `dto`, `enums` e `exception`. A migração inicial está em `src/main/resources/db/migration`.
+Todas as rotas, exceto login, Swagger e console de desenvolvimento, exigem JWT Bearer. Operações administrativas são restritas ao perfil `ADMIN`.

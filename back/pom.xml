@@ -9,9 +9,9 @@
         <relativePath/>
     </parent>
     <groupId>br.com</groupId>
-    <artifactId>stockmanager</artifactId>
+    <artifactId>estocai</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>stockmanager</name>
+    <name>estocai</name>
     <description>Backend de gerenciamento de estoque</description>
     <properties>
         <java.version>21</java.version>
