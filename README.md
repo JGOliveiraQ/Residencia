@@ -148,6 +148,13 @@ Os testes cobrem o contexto da aplicação e as regras de movimentação de esto
 - [Backend — API e regras de negócio](back/README.md)
 - [Frontend — Angular e design system](front/README.md)
 
----
+## Equipe
 
-Projeto acadêmico desenvolvido no curso de **Análise e Desenvolvimento de Sistemas — Senac PE**.
+- **Danilo Henrique Basilio Da Silva**
+- **Estevão Enoque Israel De Melo Campelo**
+- **Felipe Mitchell Campos Ramos**
+- **João Guilherme Oliveira Queiroz De Moura**
+- **Rodrigo Cesar Barros Da Silva**
+- **Wictor Eduardo Da Silva Nascimento**
+
+---
